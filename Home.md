@@ -1,7 +1,7 @@
 # Welcome to the E-Library Wiki!
 
 ## This Wiki contains information and documentation on:
-- Project Description
+- [Project Description](https://github.com/S-ashton/E-Library-CS4135/wiki/Project-Description)
 - Project Requirements
 
 
