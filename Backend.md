@@ -1,0 +1,1 @@
+The Backend of the project will use SpringBoot. This page will be expanded when more concrete implementation decisions have been made.
