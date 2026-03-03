@@ -124,26 +124,6 @@ spring:
   config:
     import: optional:configserver:http://localhost:8888
 ```
-
-4.3 Bootstrap Configuration (Mandatory for All Microservices)
-
-All microservices must include a bootstrap.yaml file inside, it needs to be created:
-
-```
-src/main/resources/bootstrap.yaml
-```
-This file ensures that the service connects to the Spring Cloud Config Server during the bootstrap phase.
-
-Example for user-service:
-```
-spring:
-  application:
-    name: user-service
-
-  config:
-    import: optional:configserver:http://localhost:8888
-```
-
 ---
 
 ## 5. Port Allocation Strategy
