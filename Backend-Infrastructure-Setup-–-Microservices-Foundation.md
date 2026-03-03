@@ -117,7 +117,13 @@ server:
 
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/elibrary_user
+    url: jdbc:h2:mem:userdb
+    driver-class-name: org.h2.Driver
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
 ```
 
 Each service loads its configuration from the Config Server at startup using:
