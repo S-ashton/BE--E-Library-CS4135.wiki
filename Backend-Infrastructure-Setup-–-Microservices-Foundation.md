@@ -63,6 +63,11 @@ All microservices must use the following baseline configuration:
 - Config Client
 - H2 Database (Temporary db for now)
 
+**Make sure in pom.xml spring-cloud.version is as follows:**
+```
+<spring-cloud.version>2025.0.1</spring-cloud.version>
+```
+
 Each service must use a unique artifact name:
 - user-service
 - book-service
