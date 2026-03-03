@@ -127,10 +127,10 @@ spring:
 
 4.3 Bootstrap Configuration (Mandatory for All Microservices)
 
-All microservices (except config-server) must include a bootstrap.yaml file inside:
+All microservices must include a bootstrap.yaml file inside, it needs to be created:
 
 ```
-src/main/resources/
+src/main/resources/bootstrap.yaml
 ```
 This file ensures that the service connects to the Spring Cloud Config Server during the bootstrap phase.
 
