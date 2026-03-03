@@ -40,6 +40,7 @@ Each service is an independent Spring Boot Maven project.
 ---
 
 ## 3. Standard Project Configuration (All Services)
+Using https://start.spring.io/ 
 
 All microservices must use the following baseline configuration:
 
@@ -53,8 +54,16 @@ All microservices must use the following baseline configuration:
 | Configuration Format | YAML |
 | Group | com.elibrary |
 
-Each service must use a unique artifact name:
+**Dependencies:**
+- Spring Web
+- Spring Data JPA
+- Validation
+- Spring Boot Actuator
+- Eureka Discovery Client
+- Config Client
+- H2 Database (Temporary db for now)
 
+Each service must use a unique artifact name:
 - user-service
 - book-service
 - loan-service
