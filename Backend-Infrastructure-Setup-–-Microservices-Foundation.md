@@ -170,21 +170,6 @@ Sharing databases between services is not allowed.
 
 ---
 
-## 7. Dependency Governance
-
-All services must include:
-
-- spring-boot-starter-web
-- spring-boot-starter-data-jpa
-- spring-boot-starter-validation
-- spring-boot-starter-actuator
-- spring-cloud-starter-config
-- spring-cloud-starter-netflix-eureka-client (when discovery is added)
-
-Additional dependencies must be justified within the service owner’s bounded context.
-
----
-
 ## 8. Startup Order
 
 Services must be started in the following order:
