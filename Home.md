@@ -4,9 +4,5 @@
 - [Project Description](https://github.com/S-ashton/E-Library-CS4135/wiki/Project-Description)
 - [Project Requirements](https://github.com/S-ashton/E-Library-CS4135/wiki/Project-Requirements)
 - [Development Workflow](https://github.com/S-ashton/E-Library-CS4135/wiki/Development-Workflow)
-- [Frontend](https://github.com/S-ashton/E-Library-CS4135/wiki/Frontend)
+- [Infrastructure Setup] (https://github.com/S-ashton/BE--E-Library-CS4135/wiki/Backend-Infrastructure-Setup-%E2%80%93-Microservices-Foundation)
 - [Backend](https://github.com/S-ashton/E-Library-CS4135/wiki/Backend)
-
-
-
-Software and tools used and their versions will also be added once they are decided upon.
