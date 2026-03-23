@@ -5,3 +5,4 @@
 - [Project Requirements](https://github.com/S-ashton/E-Library-CS4135/wiki/Project-Requirements)
 - [Development Workflow](https://github.com/S-ashton/E-Library-CS4135/wiki/Development-Workflow)
 - [Developer Guide](https://github.com/S-ashton/BE--E-Library-CS4135/wiki/Developer-Guide)
+- [CORS Guide]https://github.com/S-ashton/BE--E-Library-CS4135/wiki/CORS-API-Gateway
