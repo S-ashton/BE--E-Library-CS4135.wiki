@@ -1,6 +1,6 @@
 # E-Library Wiki
 
-## E-Library Overview:
+## Core Documents
 - [Project Description](https://github.com/S-ashton/E-Library-CS4135/wiki/Project-Description)
 - [Project Requirements](https://github.com/S-ashton/E-Library-CS4135/wiki/Project-Requirements)
 
