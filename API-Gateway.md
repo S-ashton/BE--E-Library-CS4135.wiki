@@ -1,129 +1,97 @@
-The `api-gateway` is the main entry point to the backend.
+## Purpose
 
-Instead of the frontend calling each microservice directly, it should call the gateway first.
-The gateway then forwards the request to the correct service.
+The gateway is the main entry point to the backend.
 
-The main flow is:
+It does the following:
 
-`Frontend -> API Gateway -> Backend Service`
+- receive requests from the frontend
+- allow public routes like login and register
+- protect secured routes
+- validate JWTs on protected requests
+- forward trusted identity details to backend services
 
-## Why we have it
+(It handles authentication checks on incoming requests and then the backend services handle authorisation and business logic)
 
-The gateway helps keep the system organised because it:
+## Current Gateway Responsibilities
 
-- gives the frontend one backend URL to call
-- routes requests to the correct microservice
-- handles shared concerns like CORS in one place
-- helps keep services separate from each other
+For protected routes, the gateway now:
 
-## Current routes
+- checks for `Authorization: Bearer <token>`
+- rejects missing tokens with `401 Unauthorized`
+- rejects invalid or altered tokens with `401 Unauthorized`
+- rejects expired tokens with `401 Unauthorized`
+- validates the JWT signature
+- validates the JWT issuer
+- extracts the user identity from the token
+- forwards trusted identity headers to downstream services
 
-Right now the gateway routes these paths:
+## Public vs Protected Routes
 
-- `/api/v1/auth/**` and `/api/users/**` -> `user-service`
-- `/api/books/**` -> `book-service`
-- `/api/loans/**` -> `loan-service`
-- `/api/recommendations/**` -> `recommendation-service`
-
-These routes are configured in:
-
-- `config-repo/api-gateway.yaml`
-
-## How routing works
-
-The gateway uses service names like:
-
-- `lb://user-service`
-- `lb://book-service`
-- `lb://loan-service`
-- `lb://recommendation-service`
-
-This means it works with service discovery rather than hardcoding service URLs in deployed config.
-
-- the gateway receives the request
-- checks the request path
-- matches it to a route
-- forwards it to the correct service
-
-If the path does not match a configured route, the gateway returns `404`.
-
-## CORS
-
-CORS is handled centrally in the gateway.
-
-That means:
-
-- the frontend origin is checked here
-- preflight `OPTIONS` requests are handled here
-- other services do not need separate frontend CORS setup for normal browser traffic
-
-The allowed frontend origin is controlled by:
-
-```env
-APP_FRONTEND_ORIGIN
-```
-
-There is a separate short guide for that in:
-
-- `API-GATEWAY-CORS-GUIDE.md`
-
-## Local development
-
-The gateway runs on:
-
-```text
-http://localhost:8080
-```
-
-Useful local endpoints:
-
-- health: `http://localhost:8080/actuator/health`
-- routes: `http://localhost:8080/actuator/gateway/routes`
-- swagger UI: `http://localhost:8080/swagger-ui.html`
-
-## What frontend should do
-
-Frontend should call the gateway, not internal services directly.
+Public routes do not need a token.
 
 Examples:
 
-- `POST /api/v1/auth/login`
-- `POST /api/v1/auth/register`
-- `GET /api/books/...`
-- `GET /api/recommendations/...`
+- `POST /api/auth/register`
+- `POST /api/auth/login`
 
-This keeps the frontend simpler.
+Protected routes do need a valid token.
 
-## How to test it
+Examples:
 
-A few useful checks:
+- `GET /api/users/me`
+- `PUT /api/users/me`
+- `GET /api/users`
 
-### Health
+## Forwarded Identity Headers
 
-```text
-GET http://localhost:8080/actuator/health
+After the gateway validates a token, it forwards identity details to backend services using these headers:
+
+- `X-Authenticated-User`
+- `X-Authenticated-Role`
+- `X-Authenticated-User-Id`
+
+These headers are trusted only because they are expected to come from the gateway after validation.
+**Frontend clients should never send these headers themselves.**
+
+## Frontend Responsibility
+
+The frontend should:
+
+- call the gateway URL, not individual backend services directly
+- store the JWT after login
+- send the token in the `Authorization` header on protected requests
+
+Example:
+
+```http
+GET /api/users/me
+Authorization: Bearer <token>
 ```
 
-Expected:
+If the token is missing, invalid, or expired, the gateway will return `401`.
 
-- `200 OK`
+## Backend Responsibilities
 
-### Invalid route
+Other services should assume that:
 
-```text
-GET http://localhost:8080/api/unknown/test
-```
+- protected requests come through the gateway
+- the gateway has already validated the JWT
+- user identity is available through the forwarded headers
 
-Expected:
+Each service owner should focus on:
 
-- `404 Not Found`
+- reading forwarded identity
+- applying role checks
+- enforcing business rules
 
-### Auth through gateway
+## Expected Error Behavior
 
-```text
-POST http://localhost:8080/api/v1/auth/login
-```
+Common gateway-level responses:
 
-Expected:
+- `401 Unauthorized`
+  - missing token
+  - invalid token
+  - altered token
+  - expired token
 
-- forwarded to `user-service`
+If the token is valid but the user is not allowed to perform the action, the service should return `403 Forbidden`.
