@@ -51,6 +51,7 @@ After the gateway validates a token, it forwards identity details to backend ser
 - `X-Authenticated-User-Id`
 
 These headers are trusted only because they are expected to come from the gateway after validation.
+
 **Frontend clients should never send these headers themselves.**
 
 ## Frontend Responsibility
