@@ -10,5 +10,5 @@
 
 ## Guides
 - [Development Workflow](https://github.com/S-ashton/E-Library-CS4135/wiki/Development-Workflow)
-- [Developer Integration Guide](https://github.com/S-ashton/BE--E-Library-CS4135/wiki/Developer-Guide)](https://github.com/S-ashton/BE--E-Library-CS4135/wiki/Developer-Integration-Guide)
+- [Developer Integration Guide](https://github.com/S-ashton/BE--E-Library-CS4135/wiki/Developer-Integration-Guide)
 - [CORS Guide](https://github.com/S-ashton/BE--E-Library-CS4135/wiki/CORS-API-Gateway)
