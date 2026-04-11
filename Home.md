@@ -7,7 +7,7 @@
 ## Services
 - [User Service](https://github.com/S-ashton/BE--E-Library-CS4135/wiki/User-Service)
 - [API Gateway](https://github.com/S-ashton/BE--E-Library-CS4135/wiki/API-Gateway)
-- [Book Service] (https://github.com/S-ashton/BE--E-Library-CS4135/wiki/Book-Service)
+- [Book Service](https://github.com/S-ashton/BE--E-Library-CS4135/wiki/Book-Service)
 
 ## Guides
 - [Development Workflow](https://github.com/S-ashton/E-Library-CS4135/wiki/Development-Workflow)
