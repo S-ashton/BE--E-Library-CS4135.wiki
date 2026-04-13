@@ -19,6 +19,7 @@ Public endpoints:
 - `GET /api/books/titlesByIds`
 - `GET /api/books/getAvailableCopy`
 - `GET /api/books/search`
+- `GET /api/books/countCopies`
 
 Protected endpoints:
 
@@ -36,6 +37,7 @@ Returns the details of a specific title with the given id
 ### `GET /api/books/titlesByIds`
 ### `GET /api/books/getAvailableCopy`
 ### `GET /api/books/search`
+### `GET /api/books/countCopies`
 ### `POST /api/books/addTitle`
 ### `POST /api/books/addCopy`
 ### `PUT /api/books/changeStatus`
