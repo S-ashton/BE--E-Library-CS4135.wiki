@@ -1,1 +1,0 @@
-The Frontend of the project will be created using React. This page will be expanded when more concrete implementation decisions have been made.
