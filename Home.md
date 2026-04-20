@@ -31,7 +31,7 @@ Infrastructure: **PostgreSQL 16**, **Elasticsearch 8.17**, **RabbitMQ 3**, **Min
 | [Loan Service](Loan-Service) | Borrow/return, fines, scheduled notifications |
 | [Recommendation Service](Recommendation-Service) | Hybrid scoring algorithm, messaging integration |
 | [Embedding Service](Embedding-Service) | FastAPI sentence embeddings, Docker usage |
-| [Configuration & Environment Variables](Configuration-and-Environment-Variables) | All env vars, config-repo YAML files, local vs production |
+| [Configuration & Environment Variables](Configuration-&-Environment-Variables) | All env vars, config-repo YAML files, local vs production |
 | [Network Security & Gateway Boundary](Network-Security-&-Gateway-Boundary) | Three-network topology, attack surface, why only the gateway is exposed |
 | [Messaging & Events](Messaging-and-Events) | RabbitMQ exchanges, queues, event contracts |
 | [Testing](Testing) | Postman collections, unit tests, circuit-breaker scripts |
