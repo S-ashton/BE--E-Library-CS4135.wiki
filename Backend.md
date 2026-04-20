@@ -1,1 +1,0 @@
-The Backend of the project will use SpringBoot and a microservice architecture. This page will be expanded when more concrete implementation decisions have been made.
