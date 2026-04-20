@@ -23,6 +23,7 @@ Infrastructure: **PostgreSQL 16**, **Elasticsearch 8.17**, **RabbitMQ 3**, **Min
 
 | Page | What it covers |
 |---|---|
+| [Requirements](Requirements) | All non-functional and functional requirments for the system |
 | [Getting Started](Getting-Started) | Prerequisites, cloning, first run, useful URLs |
 | [Architecture](Architecture) | Network topology, request flow, design patterns |
 | [API Gateway](API-Gateway) | JWT filter, CORS, circuit breakers, public routes |
