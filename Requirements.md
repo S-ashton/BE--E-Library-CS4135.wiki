@@ -247,7 +247,7 @@ The E-Library System is a distributed platform designed to allow users to browse
 
 ---
 
-### 3. Non-Functional Requirements
+## 3. Non-Functional Requirements
 
 ### NFR-SYS-01 — Security
 - Use HTTPS  
@@ -276,6 +276,6 @@ The E-Library System is a distributed platform designed to allow users to browse
 
 ---
 
-### 4. Summary
+## 4. Summary
 
 This document defines all functional and non-functional requirements for the E-Library system. These requirements are derived from user stories and form the foundation for system design, implementation, and testing.
