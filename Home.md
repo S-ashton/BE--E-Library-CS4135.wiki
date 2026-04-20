@@ -1,10 +1,8 @@
-# E-Library - Wiki Home
-
 A microservices-based digital library system built with Spring Boot and Spring Cloud. Students and staff can browse, borrow, and manage books and academic resources through a single API Gateway entry point.
 
 ---
 
-## Services
+## Services at a glance
 
 | Service | Language / Framework | Responsibility | Port |
 |---|---|---|---|
@@ -34,6 +32,7 @@ Infrastructure: **PostgreSQL 16**, **Elasticsearch 8.17**, **RabbitMQ 3**, **Min
 | [Recommendation Service](Recommendation-Service) | Hybrid scoring algorithm, messaging integration |
 | [Embedding Service](Embedding-Service) | FastAPI sentence embeddings, Docker usage |
 | [Configuration & Environment Variables](Configuration-and-Environment-Variables) | All env vars, config-repo YAML files, local vs production |
+| [Network Security & Gateway Boundary](Network-Security) | Three-network topology, attack surface, why only the gateway is exposed |
 | [Messaging & Events](Messaging-and-Events) | RabbitMQ exchanges, queues, event contracts |
 | [Testing](Testing) | Postman collections, unit tests, circuit-breaker scripts |
 
