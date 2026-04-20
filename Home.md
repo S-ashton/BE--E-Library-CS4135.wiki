@@ -14,6 +14,7 @@ A microservices-based digital library system built with Spring Boot and Spring C
 | [embedding-service](Embedding-Service) | Python 3 / FastAPI | Sentence-embedding sidecar (`all-mpnet-base-v2`) | 8000 |
 | config-server | Java 21 / Spring Cloud Config | Centralised configuration from `config-repo/` | 8888 |
 | discovery-server | Java 21 / Spring Cloud Netflix Eureka | Service registry | 8761 |
+| [Troubleshooting](Troubleshooting) | Common startup failures, 401/503 errors, data issues, health checks |
 
 Infrastructure: **PostgreSQL 16**, **Elasticsearch 8.17**, **RabbitMQ 3**, **MinIO**.
 
