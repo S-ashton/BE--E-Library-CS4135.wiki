@@ -89,39 +89,49 @@ The network isolation adds a second layer of protection beyond the gateway's JWT
 
 ## Visualised
 
-```
-                          INTERNET
-                             │
-                    ┌────────▼────────┐
-                    │    Traefik      │  ports 80/443
-                    │  (TLS termination) │
-                    └────────┬────────┘
-                  ╔══════════╪══════════╗
-                  ║  public  │ network  ║
-                  ║          │          ║
-                  ║  ┌───────▼────────┐ ║
-                  ║  │  api-gateway   │ ║  (also on internal)
-                  ║  └───────┬────────┘ ║
-                  ║      MinIO (static) ║  (also on internal + data)
-                  ╚══════════╪══════════╝
-                             │
-                  ╔══════════╪══════════════════════════╗
-                  ║  internal network                   ║
-                  ║                                     ║
-                  ║  user-service   book-service        ║
-                  ║  loan-service   recommendation-svc  ║
-                  ║  embedding-svc  config-server       ║
-                  ║  discovery-server   rabbitmq        ║
-                  ╚══════════╪══════════════════════════╝
-                             │ (only services with data access)
-                  ╔══════════╪══════════════════════════╗
-                  ║  data network                       ║
-                  ║                                     ║
-                  ║  user-service   book-service        ║
-                  ║  loan-service   recommendation-svc  ║
-                  ║  rabbitmq   minio                   ║
-                  ║  postgres   elasticsearch           ║
-                  ╚═════════════════════════════════════╝
+```mermaid
+flowchart TD
+    internet[INTERNET] --> traefik[Traefik<br/>TLS termination<br/>ports 80 and 443]
+
+    subgraph public["public network"]
+        gateway[api-gateway]
+        minio[MinIO static]
+    end
+
+    subgraph internal["internal network"]
+        user[user-service]
+        book[book-service]
+        loan[loan-service]
+        rec[recommendation-svc]
+        embed[embedding-svc]
+        config[config-server]
+        discovery[discovery-server]
+        rabbit[rabbitmq]
+    end
+
+    subgraph data["data network"]
+        postgres[postgres]
+        elastic[elasticsearch]
+        minio_data[MinIO data]
+    end
+
+    traefik --> gateway
+    traefik --> minio
+
+    gateway --> user
+    gateway --> book
+    gateway --> loan
+    gateway --> rec
+
+    book --> postgres
+    loan --> postgres
+    user --> postgres
+
+    book --> elastic
+
+    book --> minio_data
+    rec --> minio_data
+
 ```
 
 **Postgres and Elasticsearch are only ever reachable by services on the `data` network. They have no path to the internet and no path to Traefik or the gateway.**
