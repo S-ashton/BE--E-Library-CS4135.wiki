@@ -65,36 +65,35 @@ Each consumer has its own dedicated queue bound to the exchange with the relevan
 
 ### Borrow flow
 
-```
-Client → api-gateway → loan-service
-                            │
-                            ├── HTTP → book-service (getAvailableCopy)
-                            │
-                            ├── Creates loan in DB
-                            │
-                            └── Publishes loan.borrowed
-                                        │
-                            ┌───────────┴───────────────┐
-                            ▼                           ▼
-                     book-service              recommendation-service
-                 (decrements copies)         (updates loans.json)
+```mermaid
+flowchart LR
+    client[Client] --> gateway[api-gateway]
+    gateway --> loan[loan-service]
+
+    loan -->|HTTP getAvailableCopy| book[book-service]
+    loan -->|Creates loan in DB| db[(DB)]
+    loan -->|Publishes loan.borrowed| event[loan.borrowed]
+
+    event --> book_update[book-service decrements copies]
+    event --> rec_update[recommendation-service updates loans.json]
+
 ```
 
 ### Book deletion flow
 
-```
-Admin → api-gateway → book-service
-                           │
-                           ├── HTTP → loan-service (has-active-by-book)
-                           │          └── Rejects if active loans exist
-                           │
-                           ├── Deletes from DB + Elasticsearch
-                           │
-                           └── Publishes book.deleted
-                                       │
-                                       ▼
-                              recommendation-service
-                          (removes from books.json + cache)
+```mermaid
+flowchart LR
+    admin[Admin] --> gateway[api-gateway]
+    gateway --> book[book-service]
+
+    book -->|HTTP has-active-by-book| loan[loan-service]
+    loan --> reject[Reject if active loans exist]
+
+    book -->|Deletes from DB and Elasticsearch| storage[DB and Elasticsearch]
+    book -->|Publishes book.deleted| event[book.deleted]
+
+    event --> rec[recommendation-service removes from books.json and cache]
+
 ```
 
 ---
