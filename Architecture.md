@@ -16,22 +16,23 @@ The frontend can only reach the **api-gateway** (and MinIO for static assets via
 
 ## Request flow
 
-```
-Browser / Frontend (http://localhost:3000)
-        │
-        ▼
-  [Traefik]  ← TLS termination (production) / plain HTTP (local)
-        │
-        ▼
-  [api-gateway :8080]
-    ├── JWT validation (GlobalFilter)
-    ├── Strips & rewrites X-Authenticated-* headers
-    ├── Circuit breaker per downstream service
-    └── Routes by path prefix:
-         /api/auth/**  /api/users/**  → user-service  :8081
-         /api/books/**                → book-service   :8082
-         /api/loans/**                → loan-service   :8083
-         /api/recommendations/**      → recommendation-service :8084
+```mermaid
+flowchart TD
+    browser["Browser / Frontend<br/>(http://localhost:3000)"] --> traefik["Traefik<br/>TLS termination (production)<br/>Plain HTTP (local)"]
+    traefik --> gateway
+
+    subgraph gateway["api-gateway :8080"]
+        direction TB
+        jwt["JWT validation<br/>(GlobalFilter)"]
+        headers["Strips & rewrites<br/>X-Authenticated-* headers"]
+        cb["Circuit breaker per downstream service"]
+    end
+
+    gateway -->|/api/auth/**<br/>/api/users/**| user["user-service :8081"]
+    gateway -->|/api/books/**| book["book-service :8082"]
+    gateway -->|/api/loans/**| loan["loan-service :8083"]
+    gateway -->|/api/recommendations/**| rec["recommendation-service :8084"]
+
 ```
 
 Downstream services **never** validate JWTs themselves. They trust the `X-Authenticated-User`, `X-Authenticated-Role`, and `X-Authenticated-User-Id` headers injected by the gateway.
@@ -40,42 +41,46 @@ Downstream services **never** validate JWTs themselves. They trust the `X-Authen
 
 ## Service dependency graph
 
-```
-                        ┌─────────────┐
-                        │ config-server│
-                        └──────┬──────┘
-                               │  (all services fetch config on startup)
-                        ┌──────▼──────┐
-                        │discovery-srv │
-                        └──────┬──────┘
-                               │  (all services register here)
-          ┌────────────────────┼────────────────────┐
-          │                    │                    │
-   ┌──────▼──────┐    ┌────────▼──────┐   ┌────────▼──────┐
-   │ user-service │    │ book-service  │   │  loan-service  │
-   │   :8081      │    │    :8082      │   │    :8083       │
-   └──────┬───────┘    └───────┬───────┘   └────────┬──────┘
-          │  JWT issued        │ MinIO               │ book-svc (HTTP)
-          │                    │ Elasticsearch       │ user-svc (HTTP via gateway)
-          │                    │                     │ Schedulers (overdue/notify)
-          │                    │                     │ SendGrid (email)
-          │                    └──────────┐          │
-          │                    RabbitMQ   │          │
-          │                    ◄──────────┘◄─────────┘
-          │                               │
-          │               ┌───────────────▼──────────┐
-          │               │  recommendation-service   │
-          │               │        :8084              │
-          │               └───────────────┬───────────┘
-          │                               │ HTTP embeddings
-          │                  ┌────────────▼──────────┐
-          │                  │   embedding-service    │
-          │                  │      :8000 (Python)    │
-          │                  └───────────────────────┘
-          │
-   ┌──────▼──────┐
-   │  PostgreSQL  │  ← userdb / bookdb / loandb (separate databases, same instance)
-   └─────────────┘
+```mermaid
+flowchart TD
+    config["config-server"]
+    discovery["discovery-srv"]
+    user["user-service :8081"]
+    book["book-service :8082"]
+    loan["loan-service :8083"]
+    rec["recommendation-service :8084"]
+    embed["embedding-service :8000 Python"]
+    postgres["PostgreSQL userdb / bookdb / loandb same instance"]
+    minio["MinIO"]
+    es["Elasticsearch"]
+    rabbit["RabbitMQ"]
+    sendgrid["SendGrid"]
+    sched["Schedulers overdue / notify"]
+
+    config -->|startup config| discovery
+
+    discovery -->|service registration| user
+    discovery -->|service registration| book
+    discovery -->|service registration| loan
+    discovery -->|service registration| rec
+
+    user -->|uses| postgres
+    book -->|uses| postgres
+    loan -->|uses| postgres
+
+    book -->|stores files| minio
+    book -->|indexes| es
+    book -->|publishes| rabbit
+
+    loan -->|book-svc HTTP| book
+    loan -->|user-svc via gateway| user
+    loan -->|publishes| rabbit
+    loan -->|email| sendgrid
+    loan -->|overdue notify| sched
+
+    rabbit -->|consumed by| rec
+    rec -->|HTTP embeddings| embed
+
 ```
 
 ---
